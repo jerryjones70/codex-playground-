@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d73" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="I&E Control" />
+  <title>I&amp;E Superintendent Control Center</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Primary navigation">
+      <div>
+        <p class="eyebrow">Industrial &amp; Electrical Construction</p>
+        <h1>I&amp;E Superintendent Control Center</h1>
+        <p class="hero-copy">Punches, SIPPs, startup readiness, lessons learned, and field photos in one iPad-ready PWA.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-button" id="seedDemoButton" type="button">Load demo data</button>
+        <button class="primary-button" id="exportButton" type="button">Export weekly PDF</button>
+      </div>
+    </nav>
+
+    <section class="metric-grid" aria-label="Project dashboard metrics">
+      <article class="metric-card neutral">
+        <span id="openPunchesMetric">0</span>
+        <p>Open Punches</p>
+      </article>
+      <article class="metric-card danger">
+        <span id="overduePunchesMetric">0</span>
+        <p>Overdue Punches</p>
+      </article>
+      <article class="metric-card warning">
+        <span id="openSippsMetric">0</span>
+        <p>Open SIPPs</p>
+      </article>
+      <article class="metric-card success">
+        <span id="startupReadinessMetric">0%</span>
+        <p>Startup Readiness</p>
+      </article>
+    </section>
+  </header>
+
+  <main>
+    <section class="panel dashboard-panel" aria-labelledby="dashboardHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h2 id="dashboardHeading">Overdue punch action center</h2>
+        </div>
+        <p class="muted">Overdue punches are open punch list items with due dates before today.</p>
+      </div>
+      <div id="overduePunchList" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="module-tabs" aria-label="Superintendent modules">
+      <button class="tab-button active" data-tab="punchModule" type="button">Punch List</button>
+      <button class="tab-button" data-tab="sippModule" type="button">SIPP Tracker</button>
+      <button class="tab-button" data-tab="startupModule" type="button">Startup</button>
+      <button class="tab-button" data-tab="lessonsModule" type="button">Lessons Learned</button>
+    </section>
+
+    <section id="punchModule" class="module active" aria-labelledby="punchHeading">
+      <aside class="panel form-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Punch List Module</p>
+            <h2 id="punchHeading">Add / update punch</h2>
+          </div>
+        </div>
+        <form id="punchForm">
+          <input type="hidden" id="punchId" />
+          <div class="form-grid">
+            <label>Area<input id="punchArea" required placeholder="Area 200 / MCC Room" /></label>
+            <label>System<input id="punchSystem" required placeholder="24VDC, DCS, MCC-03" /></label>
+          </div>
+          <div class="form-grid">
+            <label>Contractor<input id="punchContractor" required placeholder="Contractor company" /></label>
+            <label>Assigned To<input id="punchAssignedTo" required placeholder="Foreman / owner" /></label>
+          </div>
+          <label>Description<textarea id="punchDescription" rows="4" required placeholder="Describe the deficiency, location, and required correction"></textarea></label>
+          <div class="form-grid three">
+            <label>Priority
+              <select id="punchPriority" required>
+                <option>High</option><option>Medium</option><option>Low</option>
+              </select>
+            </label>
+            <label>Due Date<input id="punchDueDate" type="date" required /></label>
+            <label>Status
+              <select id="punchStatus" required>
+                <option>Open</option><option>In Progress</option><option>Blocked</option><option>Closed</option>
+              </select>
+            </label>
+          </div>
+          <label class="photo-control">Photo from iPad camera
+            <input id="punchPhoto" type="file" accept="image/*" capture="environment" />
+            <span class="muted">Use the camera or choose a photo; a compressed preview is saved locally on this device.</span>
+          </label>
+          <img id="punchPhotoPreview" class="photo-preview hidden" alt="Selected punch attachment preview" />
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save punch</button>
+            <button class="ghost-button" id="resetPunchFormButton" type="button">Clear</button>
+          </div>
+        </form>
+      </aside>
+      <section class="panel list-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">Punches</p><h2>Open and closed punch register</h2></div>
+          <input id="punchSearch" type="search" placeholder="Search punches" aria-label="Search punches" />
+        </div>
+        <div id="punchList" class="card-grid"></div>
+      </section>
+    </section>
+
+    <section id="sippModule" class="module" aria-labelledby="sippHeading">
+      <aside class="panel form-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">SIPP Tracker</p><h2 id="sippHeading">Add / update SIPP</h2></div></div>
+        <form id="sippForm">
+          <input type="hidden" id="sippId" />
+          <div class="form-grid">
+            <label>SIPP Number<input id="sippNumber" required placeholder="SIPP-00142" /></label>
+            <label>System<input id="sippSystem" required placeholder="System / package" /></label>
+          </div>
+          <label>Description<textarea id="sippDescription" rows="4" required placeholder="Scope covered by this SIPP"></textarea></label>
+          <div class="form-grid three">
+            <label>Approval Status
+              <select id="sippApprovalStatus" required>
+                <option>Draft</option><option>Submitted</option><option>Approved</option><option>Rejected</option>
+              </select>
+            </label>
+            <label>Planned Date<input id="sippPlannedDate" type="date" required /></label>
+            <label>Actual Date<input id="sippActualDate" type="date" /></label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save SIPP</button>
+            <button class="ghost-button" id="resetSippFormButton" type="button">Clear</button>
+          </div>
+        </form>
+      </aside>
+      <section class="panel list-panel">
+        <div class="section-heading"><div><p class="eyebrow">SIPPs</p><h2>Approval register</h2></div><input id="sippSearch" type="search" placeholder="Search SIPPs" aria-label="Search SIPPs" /></div>
+        <div id="sippList" class="card-grid"></div>
+      </section>
+    </section>
+
+    <section id="startupModule" class="module" aria-labelledby="startupHeading">
+      <aside class="panel form-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">Startup Tracker</p><h2 id="startupHeading">Add / update startup checklist</h2></div></div>
+        <form id="startupForm">
+          <input type="hidden" id="startupId" />
+          <div class="form-grid">
+            <label>System<input id="startupSystem" required placeholder="Pump P-1402 / Skid A" /></label>
+            <label>Owner<input id="startupOwner" required placeholder="Startup lead" /></label>
+          </div>
+          <fieldset class="checklist">
+            <legend>Checklist gates</legend>
+            <label><input id="fatComplete" type="checkbox" /> FAT Complete</label>
+            <label><input id="satComplete" type="checkbox" /> SAT Complete</label>
+            <label><input id="loopCheckComplete" type="checkbox" /> Loop Check Complete</label>
+            <label><input id="functionalTestComplete" type="checkbox" /> Functional Test Complete</label>
+            <label><input id="readyForStartup" type="checkbox" /> Ready for Startup</label>
+          </fieldset>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save startup checklist</button>
+            <button class="ghost-button" id="resetStartupFormButton" type="button">Clear</button>
+          </div>
+        </form>
+      </aside>
+      <section class="panel list-panel"><div class="section-heading"><div><p class="eyebrow">Startup</p><h2>Readiness register</h2></div><input id="startupSearch" type="search" placeholder="Search startup systems" aria-label="Search startup systems" /></div><div id="startupList" class="card-grid"></div></section>
+    </section>
+
+    <section id="lessonsModule" class="module" aria-labelledby="lessonHeading">
+      <aside class="panel form-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">Lessons Learned Database</p><h2 id="lessonHeading">Add / update lesson</h2></div></div>
+        <form id="lessonForm">
+          <input type="hidden" id="lessonId" />
+          <div class="form-grid">
+            <label>Date<input id="lessonDate" type="date" required /></label>
+            <label>System<input id="lessonSystem" required placeholder="System / discipline" /></label>
+          </div>
+          <label>Description<textarea id="lessonDescription" rows="4" required placeholder="What happened and what was learned?"></textarea></label>
+          <label>Recommendation<textarea id="lessonRecommendation" rows="4" required placeholder="What should future teams do differently?"></textarea></label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save lesson</button>
+            <button class="ghost-button" id="resetLessonFormButton" type="button">Clear</button>
+          </div>
+        </form>
+      </aside>
+      <section class="panel list-panel"><div class="section-heading"><div><p class="eyebrow">Lessons</p><h2>Searchable recommendations</h2></div><input id="lessonSearch" type="search" placeholder="Search lessons" aria-label="Search lessons" /></div><div id="lessonList" class="card-grid"></div></section>
+    </section>
+
+    <section class="panel report-panel" aria-labelledby="reportHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Weekly report preview</p>
+          <h2 id="reportHeading">PDF status report</h2>
+        </div>
+        <p class="muted">Tap Export weekly PDF and choose Save as PDF in the browser print dialog.</p>
+      </div>
+      <div id="reportPreview" class="report-preview"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

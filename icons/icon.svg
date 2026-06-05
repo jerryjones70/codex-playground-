@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="I&amp;E Control icon">
+  <rect width="512" height="512" rx="96" fill="#0f3d73"/>
+  <rect x="56" y="56" width="400" height="400" rx="76" fill="#1d75bc"/>
+  <rect x="118" y="118" width="276" height="276" rx="48" fill="#ffffff"/>
+  <path d="M156 168h224v34H156zm0 70h224v34H156zm0 70h224v34H156z" fill="#0f3d73" opacity=".18"/>
+  <text x="256" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="800" fill="#0f3d73">I&amp;E</text>
+  <path d="M140 365h232" stroke="#1d75bc" stroke-width="18" stroke-linecap="round"/>
+</svg>

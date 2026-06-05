@@ -1,0 +1,19 @@
+{
+  "name": "I&E Superintendent Control Center",
+  "short_name": "I&E Control",
+  "description": "Mobile field tracker for punch lists, SIPPs, startup readiness, lessons learned, and photo attachments.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#0f3d73",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
